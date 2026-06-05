@@ -29,6 +29,19 @@ function addTask(description) {
   console.log(`Task added successfully: (ID: ${task.id})`);
 }
 
+function listTasks() {
+  const tasks = loadTasks();
+
+  if (tasks.length === 0) {
+    console.log("No tasks found.");
+    return;
+  }
+
+  tasks.forEach((task) => {
+    console.log(`${task.id}. [${task.status}] ${task.description}`);
+  });
+}
+
 function main() {
   const args = process.argv.slice(2);
 
@@ -49,6 +62,11 @@ function main() {
     addTask(description);
     return;
   }
+
+  if (command === "list") {
+    listTasks();
+    return;
+  }
   console.log(`Error: Unknown command "${command}"`);
   showHelp();
 }
@@ -59,8 +77,10 @@ function showHelp() {
         
         Usage:
          node task-cli.js add "Task Description"
-         
+         node task-cli.js list
+
          Commands:
-           add   Add a new task`);
+           add   Add a new task
+           list  List all tasks`);
 }
 main();
