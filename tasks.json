@@ -5,5 +5,12 @@
     "status": "todo",
     "createdAt": "2026-06-05T14:20:41.329Z",
     "updatedAt": "2026-06-05T14:20:41.334Z"
+  },
+  {
+    "id": 2,
+    "description": "Go to work",
+    "status": "todo",
+    "createdAt": "2026-06-05T14:27:02.389Z",
+    "updatedAt": "2026-06-05T14:27:02.393Z"
   }
 ]
