@@ -1,3 +1,34 @@
+const fs = require("fs");
+
+const TASKS_FILE = "tasks.json";
+
+function loadTasks() {
+  if (!fs.existsSync(TASKS_FILE)) {
+    return [];
+  }
+
+  const data = fs.readFileSync(TASKS_FILE, "utf-8");
+  return JSON.parse(data);
+}
+
+function saveTasks(tasks) {
+  fs.writeFileSync(TASKS_FILE, JSON.stringify(tasks, null, 2));
+}
+
+function addTask(description) {
+  const tasks = loadTasks();
+  const task = {
+    id: tasks.length + 1,
+    description: description,
+    status: "todo",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+  tasks.push(task);
+  saveTasks(tasks);
+  console.log(`Task added successfully: (ID: ${task.id})`);
+}
+
 function main() {
   const args = process.argv.slice(2);
 
@@ -15,7 +46,7 @@ function main() {
       return;
     }
 
-    console.log("Adding task: ", description);
+    addTask(description);
     return;
   }
   console.log(`Error: Unknown command "${command}"`);
