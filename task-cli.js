@@ -78,9 +78,11 @@ function showHelp() {
         Usage:
          node task-cli.js add "Task Description"
          node task-cli.js list
+          node task-cli.js update <task_id> "New Description"
 
          Commands:
            add   Add a new task
-           list  List all tasks`);
+           list  List all tasks
+           update Update a task description`);
 }
 main();
